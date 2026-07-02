@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Generate Marks</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    padding:40px;
+}
+
+.container{
+
+    width:700px;
+    margin:auto;
+
+    background:rgba(255,255,255,.95);
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+h2{
+
+    text-align:center;
+    color:#2563eb;
+    margin-bottom:25px;
+
+}
+
+label{
+
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+
+}
+
+input,select{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+
+}
+
+button{
+
+    width:100%;
+    margin-top:25px;
+
+    padding:12px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Generate Marks Report</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="hidden" name="student_id" value="{{ student.id }}">
+
+<label>Student Name</label>
+
+<input
+type="text"
+name="student_name"
+value="{{ student.Fullname }}"
+readonly>
+
+<label>Department</label>
+
+<input
+type="text"
+value="{{ student.department }}"
+readonly>
+
+<label>Class</label>
+
+<input
+type="text"
+name="student_class"
+value="{{ student_class }}"
+readonly>
+
+<label>Exam Type</label>
+
+<select name="exam_type">
+
+<option>Unit Test</option>
+<option>Mid Term</option>
+<option>Final Exam</option>
+
+</select>
+
+<label>Subject</label>
+
+<input
+type="text"
+name="subject"
+placeholder="Enter Subject"
+required>
+
+<label>Total Marks</label>
+
+<input
+type="number"
+name="total_marks"
+value="500"
+readonly>
+
+<label>Obtained Marks</label>
+
+<input
+type="number"
+name="obtained_marks"
+placeholder="Enter Obtained Marks"
+required>
+
+<button type="submit">
+
+Save Marks
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+       body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+        .login-container{
+            width:350px;
+            background:#fff;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,0.15);
+        }
+
+        .login-container h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .input-group{
+            margin-bottom:15px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        .input-group input,
+        .input-group select{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        .btn{
+            width:100%;
+            padding:10px;
+            border:none;
+            background:#007bff;
+            color:white;
+            font-size:16px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .btn:hover{
+            background:#0056b3;
+        }
+
+        .forgot{
+            text-align:center;
+            margin-top:10px;
+        }
+
+        .forgot a{
+            text-decoration:none;
+            color:#007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        {% if messege %}
+          {% for messege in messeges %}
+            <div class = " alert ">{{messege}}</div>
+          {% endfor %}
+         {% endif %}   
+        <h2>Student Management Login</h2>
+
+        <form action="{% url 'login_submit' %}" method="post">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Email / Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+
+            <div class="forgot">
+                <a href="">Forgot Password?</a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

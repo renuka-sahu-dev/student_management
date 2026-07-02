@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Table Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:30px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* Main Container */
+.container{
+    width:80%;
+    margin:80px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+/* Table Design */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:blue;
+    color:white;
+    padding:15px;
+    font-size:18px;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:15px;
+    text-align:center;
+}
+
+/* Buttons */
+.update-btn{
+    background:green;
+    color:white;
+    border:none;
+    padding:8px 18px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:5px;
+    font-size:14px;
+}
+
+.update-btn:hover{
+    background:darkgreen;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 18px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.delete-btn:hover{
+    background:darkred;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    {% if messege %}
+      {% for messege in messeges %}
+        <div class = "alert">{{messege}}</div>
+      {% endfor %}
+    {% endif %}    
+    <h2>User Table Form</h2>
+
+    <table>  
+        <tr>
+            <th>Fullname</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>Department</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>Option</th>
+        </tr>        
+
+        <tr>
+            <td>{{ student.Fullname }}</td>
+            <td>{{ student.Email }}</td>
+            <td>{{ student.Username }}</td>
+            <td>{{ student.student_class }}</td>
+            <td>{{ student.mobile }}</td>
+            <td>{{ student.address }}</td>
+            <td>
+                <a href = "{% url 'update_profile' student.id %}">
+               
+
+                <button class="update-btn">Update</button>
+                </a>
+                
+            </td>
+            </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

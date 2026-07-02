@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+    padding:40px 0;
+}
+
+.container{
+    width:500px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    {% if messege %}
+      {% for messege in messeges %}
+         <div class="alert">{{ messege }}</div>
+      {% endfor %}
+    {% endif %}     
+
+    <h2>Signup Form</h2>
+
+    <form action="{% url 'signup_data' %}" method="POST">
+
+        {% csrf_token %}
+
+        <label>Select User Type</label>
+        <select name="role" required>
+            <option value="">Choose User</option>
+            <option value="teacher">teacher</option>
+            <option value="student">Student</option>
+        </select>
+
+        <label>fullname:</label>
+
+        <input type="text" name="fullname" placeholder="Full Name" required>
+        <label>email:</label>
+
+        <input type="email" name="email" placeholder="Email Address" required>
+        <label>username:</label>
+
+
+        <input type="text" name="username" placeholder="Username" required>
+        <label>password:</label>
+
+        <input type="password" name="password" placeholder="Password" required>
+        <label>confirm password:</label>
+
+        <input type="password" name="confirm_password"
+               placeholder="Confirm Password" required>
+
+
+         <label>department:</label>
+         <input type="text" name="department" placeholder="department" required>
+
+       
+               <a href="{% url 'signin' %}">
+
+        <button type="submit">Create Account</button>
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

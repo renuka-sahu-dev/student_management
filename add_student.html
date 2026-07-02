@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .container{
+            max-width:800px;
+            margin:auto;
+            background:#fff;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input, select, textarea{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        textarea{
+            resize:vertical;
+        }
+
+        .row{
+            display:flex;
+            gap:15px;
+        }
+
+        .col{
+            flex:1;
+        }
+
+        .btn{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .btn:hover{
+            background:#0056b3;
+        }
+
+        @media(max-width:768px){
+            .row{
+                flex-direction:column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Add New Student</h2>
+
+    <form action="#" method="post" enctype="multipart/form-data">
+
+        <div class="row">
+            <div class="col form-group">
+                <label>Student ID</label>
+                <input type="text" name="student_id" required>
+            </div>
+
+            <div class="col form-group">
+                <label>Admission Date</label>
+                <input type="date" name="admission_date" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col form-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div class="col form-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+            </div>
+
+            <div class="col form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col form-group">
+                <label>Email</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="col form-group">
+                <label>Mobile Number</label>
+                <input type="tel" name="mobile" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col form-group">
+                <label>Class</label>
+                <input type="text" name="class" required>
+            </div>
+
+            <div class="col form-group">
+                <label>Section</label>
+                <input type="text" name="section">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea name="address" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Student Photo</label>
+            <input type="file" name="photo" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn">Add Student</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

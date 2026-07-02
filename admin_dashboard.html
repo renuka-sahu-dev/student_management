@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+.welcome{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:15px;
+    color:#555;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout-btn{
+    background: red;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.logout-btn:hover{
+    background: darkred;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>teacher Dashboard</h1>
+    <a  href="{% url 'logout' %}" class="logout-btn">logout></a>
+</div>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome {{teacher_name}}</h2>
+       
+    </div>
+
+    <div class="cards">      
+
+        <div class="card">
+            <h3>View Student Records</h3>
+            <p>View all registered students.</p>
+            <a href="{% url 'view_student' %}" class="btn">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>manage marks</h3>
+            <p>Add, update and delete marks.</p>
+            <a href="{% url 'add_marks' %}" class="btn">Open</a>
+        </div>
+
+
+        <div class="card">
+            <h3>attendance</h3>
+            <p>Generate attendance  reports.</p>
+            <a href="{% url 'generate_attendance' %}" class="btn">Open</a>
+        </div>
+
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

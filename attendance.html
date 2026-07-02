@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:30px;
+
+    background-image:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.col{
+    flex:1;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+    transform:scale(1.03);
+}
+
+.btn:hover{
+    background:#0056b3;
+}
+
+@media(max-width:768px){
+    .row{
+        flex-direction:column;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Student Attendance Form</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="col">
+                <label>Class</label>
+                <input type="text" name="class_name" placeholder="Enter Class" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>section</label>
+                <input type="text" name="section" placeholder="Enter Section">
+            </div>
+
+            <div class="col">
+                <label>subject</label>
+                <input type="text" name="subject" placeholder="Enter Subject">
+            </div>
+        </div>
+
+        <table>
+           <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Present</th>
+        <th>Absent</th>
+    </tr>  
+          {% for student in students %}
+
+<tr>
+
+<td>{{ student.id }}</td>
+
+<td>{{ student.Fullname }}</td>
+
+<td>
+<input type="radio"
+name="attendance_{{ student.id }}"
+value="Present"
+required>
+</td>
+
+<td>
+<input type="radio"
+name="attendance_{{ student.id }}"
+value="Absent">
+</td>
+
+</tr>
+
+{% endfor %} 
+        </table>
+
+        <button type="submit" class="btn">Save Attendance</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

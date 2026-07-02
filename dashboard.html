@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    padding:15px 30px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.welcome{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.card p{
+    margin-bottom:20px;
+    color:#666;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout-btn{
+    background: red;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.logout-btn:hover{
+    background: darkred;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    <h1>Student Dashboard</h1>
+    <a href="{% url 'logout' %}" class="logout-btn">logout</a>
+</div>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome {{student_name}}</h2>
+       
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>View Profile</h3>
+            <p>Check your personal information.</p>
+            <a href="{% url 'viewprofile' student_id %}" class="btn">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>View Attendance</h3>
+            <p>Check your attendance record.</p>
+            <a href="{% url 'view_attendance'  %}" class="btn">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>View Marks</h3>
+            <p>Check your exam results and marks.</p>
+            <a href="{% url 'view_marks' %}" class="btn">Open</a>
+        </div>
+
+       
+        
+    </div>
+
+</div>
+
+</body>
+</html>

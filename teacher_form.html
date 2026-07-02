@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.col{
+    flex:1;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+textarea{
+    resize:none;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0056b3;
+}
+
+@media(max-width:768px){
+    .row{
+        flex-direction:column;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Teacher Form</h2>
+
+    <form>
+
+        <div class="row">
+            <div class="col">
+                <label>Teacher ID</label>
+                <input type="text" placeholder="Enter Teacher ID">
+            </div>
+
+            <div class="col">
+                <label>Joining Date</label>
+                <input type="date">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>First Name</label>
+                <input type="text" placeholder="Enter First Name">
+            </div>
+
+            <div class="col">
+                <label>Last Name</label>
+                <input type="text" placeholder="Enter Last Name">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Email</label>
+                <input type="email" placeholder="Enter Email">
+            </div>
+
+            <div class="col">
+                <label>Mobile Number</label>
+                <input type="tel" placeholder="Enter Mobile Number">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Subject</label>
+                <input type="text" placeholder="Enter Subject">
+            </div>
+
+            <div class="col">
+                <label>Qualification</label>
+                <input type="text" placeholder="Enter Qualification">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Experience (Years)</label>
+                <input type="number" placeholder="Enter Experience">
+            </div>
+
+            <div class="col">
+                <label>Gender</label>
+                <select>
+                    <option>Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Address</label>
+        <textarea rows="4" placeholder="Enter Address"></textarea>
+
+        <br><br>
+
+        <button type="submit" class="btn">Save Teacher</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

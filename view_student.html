@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Student Records</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:30px;
+
+    background-image: url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Student Records</h2>
+    <form method="POST">
+        {% csrf_token %}
+       <input type="text" name="search" placeholder="Enter Student ID or Username">
+
+    <button type="submit">Search</button>
+
+    </form>
+     <br>
+     {% if student %}
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Uname</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>department</th>
+
+        </tr>
+
+        
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.Uname }}</td>
+            <td>{{ student.Fullname }}</td>
+            <td>{{ student.Email }}</td>
+            <td>{{ student.Username }}</td>
+            <td>{{ student.department }}</td>
+
+        </tr>
+       
+
+    </table>
+    {% elif searched %}
+    <p>no student found </p>
+    {% endif %}
+
+
+
+</div>
+
+</body>
+</html>
